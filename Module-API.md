@@ -26,6 +26,7 @@ Every module must have a `module.json` file in its root directory. This instruct
 - `main`: The main file for your module. It should also be in the root directory of your module. We'll get into this more in the next section. *(required)*
 - `name`: A user-friendly name for your module that we can show the user if ever needed. *(required)*
 - `priority`: A number stating the priority in the loading order of all modules. A module with a higher priority gets loaded before a module with a lower priority. *(default: 1)*
+- `route`: A list of any routes that need to be processed by Place. *(default: none)* [API Reference](#route-object-api-reference-list) [Example](#example-router-module-information)
 
 ### Your main module file
 
@@ -93,5 +94,51 @@ Easy, right? But we referenced a stylesheet, how can we actually make it availab
 Serving static files with modules is as easy as making a folder and dropping files in it. No really, that's all you have to do.
 
 Make a folder called `public` in your module's root directory. From there, you can add any file and it will be served when requested by the browser. Try and keep a similar directory structure to Place itself (separate folders for each resource type, such as `css`, `js`, and `img`).
+
+## Registering more routes
+
+You can easily create more routes in your module. Create a folder named `routes` in your module's root to get started. Then, using the `routes` property of your `module.json`, you can tell Place how to process them.
+
+Like other routes, you simply create an Express router and add your routes to it, then pass a function returning that router as an export. This function will be called again with the main Place app object for convenience, but it is also available as a parameter on each request (`req.place`).
+
+### Example Router file
+
+```js
+const express = require('express');
+
+function MyRouter(app) {
+    let router = express.Router()
+
+    router.get('/test', function(req, res) {
+        return res.send("Hello, world!");
+    });
+
+    return router;
+}
+
+MyRouter.prototype = Object.create(MyRouter.prototype);
+
+module.exports = MyRouter;
+```
+
+Once you've created the code for your route, you need to tell Place how to load it. In your `module.json` file, add a routes array like so:
+
+### Example Router module information
+
+```json
+{ ... other stuff
+    "routes": [
+        {
+            "path": "/"
+            "file": "MyRouter.js"
+        }
+    ]
+}
+```
+
+### Route object API reference list
+
+- `path`: The prefix to all requests to this route. (for example, if this is set to `/test` and you have a route going to `/hello`, you can call `/hello` by going to `/test/hello`) *(required)*
+- `file`: The file containing the code for your custom route. *(required)*
 
 **More information about the module API will be available soon.**
