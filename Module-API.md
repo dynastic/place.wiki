@@ -129,7 +129,7 @@ Once you've created the code for your route, you need to tell Place how to load 
 {
     "routes": [
         {
-            "path": "/"
+            "path": "/",
             "file": "MyRouter.js"
         }
     ]
