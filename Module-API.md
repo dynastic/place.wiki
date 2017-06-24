@@ -41,7 +41,8 @@ class Module {
     }
 }
 
-module.exports = Module;```
+module.exports = Module;
+```
 
 The constructor is passed to your module, and it is created while Place loads (just before the server starts listening). You can do anything in there you need to initialize your module and modify the main Place app object.
 
