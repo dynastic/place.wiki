@@ -1,4 +1,4 @@
-**This document is a work-in-progress proposal and has not been implemented yet.**
+**This document is a work in progress proposal and has not been implemented yet.**
 
 Place 2.0 is great because it's open, but everyone has different needs and uses for it. A lot of configuration can be done in the `config.js` file, but after that, it's hard to keep up with custom code changes and more. That's why we created the module API.
 
@@ -79,7 +79,7 @@ Here's an example how you would utilize one of these methods to add a stylesheet
 class Module {
     // ...
     getCSSResourceList(req) {
-        return ["/css/module.css"]
+        return ["/css/module.css"];
     }
 }
 // ...
@@ -107,7 +107,7 @@ Like other routes, you simply create an Express router and add your routes to it
 const express = require('express');
 
 function MyRouter(app) {
-    let router = express.Router()
+    let router = express.Router();
 
     router.get('/test', function(req, res) {
         return res.send("Hello, world!");
@@ -141,4 +141,28 @@ Once you've created the code for your route, you need to tell Place how to load 
 - `path`: The prefix to all requests to this route. (for example, if this is set to `/test` and you have a route going to `/hello`, you can call `/hello` by going to `/test/hello`) *(required)*
 - `file`: The file containing the code for your custom route (the `/routes` directory is assumed and not needed). *(required)*
 
-**More information about the module API will be available soon.**
+## Adding middleware
+
+Middleware allows you to process each request to add data or respond before passing it off to the appropriate routes. With modules, you can easily add your own middleware. If a module implements the method `processRequest`, all requests will be automatically sent through that function before proceeding. In order to allow the `next` function to be used more easily, we made it return an array of middleware functions to send it through. Here's an example that adds a header to each request. Like with resource loading, the request is passed along as a parameter so you can customize the middleware that is used to process that request.
+
+Here's an example that adds a header to every request.
+
+```js
+class Module {
+    // ...
+    processRequest(req) {
+        var myMiddleware = (req, res, next) => {
+             res.header('Hello', 'world!');
+             next();
+        }
+        return [myMiddleware];
+    }
+}
+// ...
+```
+
+These function exactly like Express middleware, so you must call `next()` in order to continue processing the request (if appropriate).
+
+> **Pro tip:** Like template extensions, module middleware is also applied in the same loading order that extensions are loaded in, based on the module's priority. Modules with higher priorities will have middleware processed before modules with lower priorities. All module middleware is processed after essential Place middleware.
+
+**This document is a work in progress. More information about the module API will be available soon.**
