@@ -1,0 +1,1 @@
+Place 2.0 is licensed under the [APGL-3.0 license](https://github.com/dynasticdevelop/place/blob/master/LICENSE). Please see it for details.
