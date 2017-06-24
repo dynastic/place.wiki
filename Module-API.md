@@ -39,6 +39,9 @@ class Module {
         this.app = app;
         this.meta = require('./module');
     }
+
+    // any other code you might need
+
 }
 
 module.exports = Module;
@@ -64,5 +67,29 @@ To make it easier to add HTML to integral places, we have added insertion points
 Adding your own HTML into these insertion points is really easy. To start, create a folder called `view_extensions` in your module's root. For every insertion point you want to hook, create a file with the name of your insertion point with an HTML extension (e.g., `nav_inside.html`). Add any HTML you want to your template file and Place 2.0 will automatically load it. No need to add any other code.
 
 > **Pro tip:** Template extensions follow the same loading order based on the priority specified in your `module.json` when choosing how to lay out. Modules with higher priorities will get inserted before modules with lower priorities.
+
+## Adding extra JS and CSS to the site
+
+Modules also have an easy way to add stylesheets and scripts to the website. Inside your main module file again, the methods `getCSSResourceList` and `getJSResourceList` are available. You simply have to return an array of the resources you would like to add to the page. In addition, the request is passed along as a parameter so you can add your own logic for adding files.
+
+Here's an example how you would utilize one of these methods to add a stylesheet:
+
+```js
+class Module {
+    // ...
+    getCSSResourceList(req) {
+        return ["/css/module.css"]
+    }
+}
+// ...
+```
+
+Easy, right? But we referenced a stylesheet, how can we actually make it available so that the browser can load it? We use the [`public` folder](#serving-static-files).
+
+## Serving static files
+
+Serving static files with modules is as easy as making a folder and dropping files in it. No really, that's all you have to do.
+
+Make a folder called `public` in your module's root directory. From there, you can add any file and it will be served when requested by the browser. Try and keep a similar directory structure to Place itself (separate folders for each resource type, such as `css`, `js`, and `img`).
 
 **More information about the module API will be available soon.**
