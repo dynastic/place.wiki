@@ -46,4 +46,23 @@ module.exports = Module;
 
 The main Place app object is passed in the constructor of your module, and it is created while Place loads (just before the server starts listening). You can do anything in there you need to initialize your module and modify the main Place app object.
 
+## Adding more to the templates with extensions
+
+To make it easier to add HTML to integral places, we have added insertion points in our module files. It's easy to add onto a template using insertion points. The following insertion points are available for creating your extensions:
+
+- `head`: Inside the `<head>` attribute of every page. (note: there's a better way to add CSS and JS, in your main module file)
+- `nav_left`: Inside the navigation bar, to the left of all of the built-in links.
+- `nav_inside`: Inside the navigation bar, right after the Home link.
+- `nav_right`: Inside the navigation bar, to the right of all of the built-in links (rules, admin).
+- `nav_user_left`: Inside the navigation bar, to the left of the user menu.
+- `nav_user_right`: Inside the navigation bar, to the right of the user menu.
+- `main`: In the `<body>` of the main Place page.
+- `body`: In the `<body>` of every page.
+- `place`: In the Place `<div>`.
+- `footer`: Inside the footer, after the copyright information.
+
+Adding your own HTML into these insertion points is really easy. To start, create a folder called `view_extensions` in your module's root. For every insertion point you want to hook, create a file with the name of your insertion point with an HTML extension (e.g., `nav_inside.html`). Add any HTML you want to your template file and Place 2.0 will automatically load it. No need to add any other code.
+
+> **Pro tip:** Template extensions follow the same loading order based on the priority specified in your `module.json` when choosing how to lay out. Modules with higher priorities will get inserted before modules with lower priorities.
+
 **More information about the module API will be available soon.**
