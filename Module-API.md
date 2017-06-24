@@ -29,7 +29,7 @@ Every module must have a `module.json` file in its root directory. This instruct
 
 ### Your main module file
 
-The main module file contains your module's main class. This is responsible for loading any other code you might need and initializing your module.
+The main module file contains your module's main class. This is responsible for loading any other code you might need and initializing your module. It should be in your module's root directory and have the same name you specified in your `module.json`.
 
 Use this boilerplate template of a main module file to get started:
 
@@ -44,6 +44,6 @@ class Module {
 module.exports = Module;
 ```
 
-The constructor is passed to your module, and it is created while Place loads (just before the server starts listening). You can do anything in there you need to initialize your module and modify the main Place app object.
+The main Place app object is passed in the constructor of your module, and it is created while Place loads (just before the server starts listening). You can do anything in there you need to initialize your module and modify the main Place app object.
 
 **More information about the module API will be available soon.**
