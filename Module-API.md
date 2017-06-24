@@ -126,7 +126,7 @@ Once you've created the code for your route, you need to tell Place how to load 
 ### Example Router module information
 
 ```json
-{ ... other stuff
+{
     "routes": [
         {
             "path": "/"
