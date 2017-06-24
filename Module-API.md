@@ -99,7 +99,7 @@ Make a folder called `public` in your module's root directory. From there, you c
 
 You can easily create more routes in your module. Create a folder named `routes` in your module's root to get started. Then, using the `routes` property of your `module.json`, you can tell Place how to process them.
 
-Like other routes, you simply create an Express router and add your routes to it, then pass a function returning that router as an export. This function will be called again with the main Place app object for convenience, but it is also available as a parameter on each request (`req.place`).
+Like other routes, you simply create an Express router and add your routes to it, then pass a function returning that router as an export. This function will be called when loading the routes, with the main Place app object as a parameter for convenience, but it is also available as a parameter on each request (`req.place`).
 
 ### Example Router file
 
