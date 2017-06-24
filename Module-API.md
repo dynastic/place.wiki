@@ -86,6 +86,8 @@ class Module {
 
 Easy, right? But we referenced a stylesheet, how can we actually make it available so that the browser can load it? We use the [`public` folder](#serving-static-files).
 
+> **Heads up!** Remember that each resource can significantly increase the load time of a page. Use the request object passed as a parameter to only load the resources required for each page and get rid of unnecessary resources where possible.
+
 ## Serving static files
 
 Serving static files with modules is as easy as making a folder and dropping files in it. No really, that's all you have to do.
