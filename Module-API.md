@@ -26,7 +26,7 @@ Every module must have a `module.json` file in its root directory. This instruct
 - `main`: The main file for your module. It should also be in the root directory of your module. We'll get into this more in the next section. *(required)*
 - `name`: A user-friendly name for your module that we can show the user if ever needed. *(required)*
 - `priority`: A number stating the priority in the loading order of all modules. A module with a higher priority gets loaded before a module with a lower priority. *(default: 1)*
-- `route`: A list of any routes that need to be processed by Place. *(default: none)* [API Reference](#route-object-api-reference-list) [Example](#example-router-module-information)
+- `route`: A list of any routes that need to be processed by Place. *(default: none)* - [API Reference](#route-object-api-reference-list) - [Example](#example-router-module-information)
 
 ### Your main module file
 
