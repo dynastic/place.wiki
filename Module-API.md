@@ -139,6 +139,6 @@ Once you've created the code for your route, you need to tell Place how to load 
 ### Route object API reference list
 
 - `path`: The prefix to all requests to this route. (for example, if this is set to `/test` and you have a route going to `/hello`, you can call `/hello` by going to `/test/hello`) *(required)*
-- `file`: The file containing the code for your custom route. *(required)*
+- `file`: The file containing the code for your custom route (the `/routes` directory is assumed and not needed). *(required)*
 
 **More information about the module API will be available soon.**
