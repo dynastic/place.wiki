@@ -165,4 +165,12 @@ These function exactly like Express middleware, so you must call `next()` in ord
 
 > **Pro tip:** Like template extensions, module middleware is also applied in the same loading order that extensions are loaded in, based on the module's priority. Modules with higher priorities will have middleware processed before modules with lower priorities. All module middleware is processed after essential Place middleware.
 
+## Adding new data models
+
+Start by creating a `models` folder in the root of your module's directory. To create your own data model, create a model JavaScript file and put it in this folder. It should be like any other Mongoose data model and return one created with `Mongoose.model`.
+
+## Adding onto existing data models
+
+You can add both static and instance methods, as well as your own fields to existing data models in Place 2.0.
+
 **This document is a work in progress. More information about the module API will be available soon.**
