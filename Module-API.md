@@ -4,6 +4,26 @@ Place 2.0 is great because it's open, but everyone has different needs and uses 
 
 Modules are loaded when the Place 2.0 server starts up. They can do things such as adding extra HTML to the templates, adding more routes, adding middleware to every request, creating new data models, and even extending existing data models with new methods and fields.
 
+Table of Contents
+=================
+
+      * [Module Structure](#module-structure)
+         * [The module.json file](#the-modulejson-file)
+         * [module.json API reference list](#modulejson-api-reference-list)
+         * [Your main module file](#your-main-module-file)
+      * [Adding more to the templates with extensions](#adding-more-to-the-templates-with-extensions)
+      * [Adding extra JS and CSS to the site](#adding-extra-js-and-css-to-the-site)
+      * [Serving static files](#serving-static-files)
+      * [Registering more routes](#registering-more-routes)
+         * [Example Router file](#example-router-file)
+         * [Example Router module information](#example-router-module-information)
+         * [Route object API reference list](#route-object-api-reference-list)
+      * [Adding middleware](#adding-middleware)
+      * [Adding new data models](#adding-new-data-models)
+      * [Adding onto existing data models](#adding-onto-existing-data-models)
+         * [Model Extension Manager API Reference](#model-extension-manager-api-reference)
+         * [More about hooking](#more-about-hooking)
+
 ## Module Structure
 
 Modules are folders inside of the `modules` directory of Place 2.0. Name it something so that they can be easily identified.
