@@ -24,11 +24,11 @@ Table of Contents
    * [Model Extension Manager API Reference](#model-extension-manager-api-reference)
    * [More about hooking](#more-about-hooking)
 
-## Module Structure
+# Module Structure
 
 Modules are folders inside of the `modules` directory of Place 2.0. Name it something so that they can be easily identified.
 
-### The `module.json` file
+## The `module.json` file
 
 Every module must have a `module.json` file in its root directory. This instructs Place 2.0 on how to load your module. The most basic example of a `module.json` looks like this:
 
@@ -40,7 +40,7 @@ Every module must have a `module.json` file in its root directory. This instruct
 }
 ```
 
-### `module.json` API reference list
+## `module.json` API reference list
 
 - `identifier`: This identifier is unique to your module and is how Place 2.0 refers to it internally. Make sure no other modules have this identifier. *(required)*
 - `main`: The main file for your module. It should also be in the root directory of your module. We'll get into this more in the next section. *(required)*
@@ -50,7 +50,7 @@ Every module must have a `module.json` file in its root directory. This instruct
 - `depends`: A list of identifiers for modules that your module relies on to run properly.
 - `conflicts`: A list of identifiers for modules that your module cannot run alongside.
 
-### Your main module file
+## Your main module file
 
 The main module file contains your module's main class. This is responsible for loading any other code you might need and initializing your module. It should be in your module's root directory and have the same name you specified in your `module.json`.
 
@@ -72,7 +72,7 @@ module.exports = Module;
 
 The main Place app object is passed in the constructor of your module, and it is created while Place loads (just before the server starts listening). You can do anything in there you need to initialize your module and modify the main Place app object.
 
-## Adding more to the templates with extensions
+# Adding more to the templates with extensions
 
 To make it easier to add HTML to integral places, we have added insertion points in our module files. It's easy to add onto a template using insertion points. The following insertion points are available for creating your extensions:
 
@@ -91,7 +91,7 @@ Adding your own HTML into these insertion points is really easy. To start, creat
 
 > **Pro tip:** Template extensions follow the same loading order based on the priority specified in your `module.json` when choosing how to lay out. Modules with higher priorities will get inserted before modules with lower priorities.
 
-## Adding extra JS and CSS to the site
+# Adding extra JS and CSS to the site
 
 Modules also have an easy way to add stylesheets and scripts to the website. Inside your main module file again, the methods `getCSSResourceList` and `getJSResourceList` are available. You simply have to return an array of the resources you would like to add to the page. In addition, the request is passed along as a parameter so you can add your own logic for adding files.
 
@@ -111,19 +111,19 @@ Easy, right? But we referenced a stylesheet, how can we actually make it availab
 
 > **Heads up!** Remember that each resource can significantly increase the load time of a page. Use the request object passed as a parameter to only load the resources required for each page and get rid of unnecessary resources where possible.
 
-## Serving static files
+# Serving static files
 
 Serving static files with modules is as easy as making a folder and dropping files in it. No really, that's all you have to do.
 
 Make a folder called `public` in your module's root directory. From there, you can add any file and it will be served when requested by the browser. Try and keep a similar directory structure to Place itself (separate folders for each resource type, such as `css`, `js`, and `img`).
 
-## Registering more routes
+# Registering more routes
 
 You can easily create more routes in your module. Create a folder named `routes` in your module's root to get started. Then, using the `routes` property of your `module.json`, you can tell Place how to process them.
 
 Like other routes, you simply create an Express router and add your routes to it, then pass a function returning that router as an export. This function will be called when loading the routes, with the main Place app object as a parameter for convenience, but it is also available as a parameter on each request (`req.place`).
 
-### Example Router file
+## Example Router file
 
 ```js
 const express = require('express');
@@ -145,7 +145,7 @@ module.exports = MyRouter;
 
 Once you've created the code for your route, you need to tell Place how to load it. In your `module.json` file, add a routes array like so:
 
-### Example Router module information
+## Example Router module information
 
 ```json
 {
@@ -158,12 +158,12 @@ Once you've created the code for your route, you need to tell Place how to load 
 }
 ```
 
-### Route object API reference list
+## Route object API reference list
 
 - `path`: The prefix to all requests to this route. (for example, if this is set to `/test` and you have a route going to `/hello`, you can call `/hello` by going to `/test/hello`) *(required)*
 - `file`: The file containing the code for your custom route (the `/routes` directory is assumed and not needed). *(required)*
 
-## Adding middleware
+# Adding middleware
 
 Middleware allows you to process each request to add data or respond before passing it off to the appropriate routes. With modules, you can easily add your own middleware. If a module implements the method `processRequest`, all requests will be automatically sent through that function before proceeding. In order to allow the `next` function to be used more easily, we made it return an array of middleware functions to send it through. Here's an example that adds a header to each request. Like with resource loading, the request is passed along as a parameter so you can customize the middleware that is used to process that request.
 
@@ -187,15 +187,15 @@ These function exactly like Express middleware, so you must call `next()` in ord
 
 > **Pro tip:** Like template extensions, module middleware is also applied in the same loading order that extensions are loaded in, based on the module's priority. Modules with higher priorities will have middleware processed before modules with lower priorities. All module middleware is processed after essential Place middleware.
 
-## Adding new data models
+# Adding new data models
 
 Start by creating a `models` folder in the root of your module's directory. To create your own data model, create a model JavaScript file and put it in this folder. It should be like any other Mongoose data model and return one created with `Mongoose.model`. [Here's an example of a model for a chat message (in the Place code itself)](https://github.com/dynasticdevelop/place/blob/master/models/chatMessage.js). Any file in the `models` folder will automatically be initialized, so that you can use it elsewhere in your module's code.
 
-## Adding onto existing data models
+# Adding onto existing data models
 
 You can add/modify both static and instance methods, as well as your own fields to existing data models in Place 2.0. Create a new folder in your module's root called `model_extensions`. This folder will contain your model extensions, which works like a basic overriding system. Create a file with the same name as the original model file. Start by telling plugin manager that you want to override a model. Because this will be loaded automatically at runtime by Place, make a function that accepts two parameters (the app and the override manager) so that you can get these accordingly. Then, when you're done, return the override manager. The manager lets you modify the model in a safe and easy way.
 
-### Model Extension Manager API Reference
+## Model Extension Manager API Reference
 
 - `statics`: Contains all of the new static methods defined by your module.
 - `methods`: Contains all of the new instance methods defined by your module.
@@ -242,7 +242,7 @@ function UserOverride(app, manager) {
 }
 ```
 
-### More about hooking
+## More about hooking
 
 As you can see in the example above, hooking is a dead (oh shit) simple way of changing the outcome of one of Place's pre-existing model methods. All hooks should have the exact same parameters that the original method had, so if the original method had three parameters, make sure you also have those three parameters. In addition, the original method will be tacked onto the end as an extra parameter. In this case, you can add a fourth parameter called 'orig' to capture the original method (or the next module hooking it).
 
