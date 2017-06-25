@@ -219,7 +219,8 @@ function UserOverride(app, manager) {
 
     // Finally, return our manager so that Place can load these modifications.
     return manager;
-}```
+}
+```
 
 ### More about hooking
 
