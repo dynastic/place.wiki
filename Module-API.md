@@ -7,7 +7,6 @@ Modules are loaded when the Place 2.0 server starts up. They can do things such 
 Table of Contents
 =================
 
-   * [Table of Contents](#table-of-contents)
    * [Module Structure](#module-structure)
       * [The module.json file](#the-modulejson-file)
       * [module.json API reference list](#modulejson-api-reference-list)
