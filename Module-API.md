@@ -27,6 +27,8 @@ Every module must have a `module.json` file in its root directory. This instruct
 - `name`: A user-friendly name for your module that we can show the user if ever needed. *(required)*
 - `priority`: A number stating the priority in the loading order of all modules. A module with a higher priority gets loaded before a module with a lower priority. *(default: 1)*
 - `route`: A list of any routes that need to be processed by Place. *(default: none)* - [API Reference](#route-object-api-reference-list) - [Example](#example-router-module-information)
+- `depends`: A list of identifiers for modules that your module relies on to run properly.
+- `conflicts`: A list of identifiers for modules that your module cannot run alongside.
 
 ### Your main module file
 
@@ -167,10 +169,60 @@ These function exactly like Express middleware, so you must call `next()` in ord
 
 ## Adding new data models
 
-Start by creating a `models` folder in the root of your module's directory. To create your own data model, create a model JavaScript file and put it in this folder. It should be like any other Mongoose data model and return one created with `Mongoose.model`.
+Start by creating a `models` folder in the root of your module's directory. To create your own data model, create a model JavaScript file and put it in this folder. It should be like any other Mongoose data model and return one created with `Mongoose.model`. [Here's an example of a model for a chat message (in the Place code itself)](https://github.com/dynasticdevelop/place/blob/master/models/chatMessage.js). Any file in the `models` folder will automatically be initialized, so that you can use it elsewhere in your module's code.
 
 ## Adding onto existing data models
 
-You can add both static and instance methods, as well as your own fields to existing data models in Place 2.0.
+You can add/modify both static and instance methods, as well as your own fields to existing data models in Place 2.0. Create a new folder in your module's root called `model_extensions`. This folder will contain your model extensions, which works like a basic overriding system. Create a file with the same name as the original model file. Start by telling plugin manager that you want to override a model. Because this will be loaded automatically at runtime by Place, make a function that accepts two parameters (the app and the override manager) so that you can get these accordingly. Then, when you're done, return the override manager. The manager lets you modify the model in a safe and easy way.
 
-**This document is a work in progress. More information about the module API will be available soon.**
+### Model Extension Manager API Reference
+
+- `statics`: Contains all of the new static methods defined by your module.
+- `methods`: Contains all of the new instance methods defined by your module.
+- `hookStatics`: Contains all of the pre-existing static methods your module wants to hook.
+- `hookMethods`: Contains all of the pre-existing instance methods your module wants to hook.
+- `fields`: Contains all of the new fields defined by your module.
+
+Here's an example that shows off all of the possibilities with this API:
+```js
+function UserOverride(app, manager) {
+    // Lets start by adding a new field to the user model. We simply just add our own property to the fields property of manager.
+    // We'll add a boolean field called 'isAlive' to the user model:
+    manager.fields.isAlive = Bool;
+
+    // Next we'll add a simple method called 'revive' that brings our user back to life if they die:
+    manager.methods.revive = function() {
+        this.isAlive = true;
+        return this.save();
+    }
+
+    // We can next make a static method to fetch all the users in our database who are dead:
+    manager.statics.getAllDeadUsers = function() {
+        return this.find({isAlive: false})
+    }
+
+    // That was easy. Now we've got a way to tell if a user is dead, a way to revive them, and a convenience method to fetch all the dead users. But what if we want to actually modify Place's default logic? That's where 'hookStatics' and 'hookMethods' come in.
+
+    // Dead people can't place! Lets modify the 'canPlace' method of the user model so that it always returns false for dead users.
+    manager.hookMethods.canPlace = function(app, orig) {
+        // See that 'orig' parameter? That's the original method. You can call that to get the original result or continue on with the code. Lets use that to return the original result if our user is actually alive, but always return false is they have died.
+        if(!this.isAlive) return false;
+        return orig(app);
+    }
+
+    // Making fun of the dead isn't nice. Let's make it so that names with the word 'dead' in them are invalid. We can do this by hooking the static 'isValidUsername' method.
+    manager.hookStatics.isValidUsername(username, orig) {
+        // Notice again how we've passed 'orig' as a parameter so you can easily call the original method.
+        if(username.includes("dead")) return false;
+        return orig(username);
+    }
+
+    // Finally, return our manager so that Place can load these modifications.
+    return manager;
+}```
+
+### More about hooking
+
+As you can see in the example above, hooking is a dead (oh shit) simple way of changing the outcome of one of Place's pre-existing model methods. All hooks should have the exact same parameters that the original method had, so if the original method had three parameters, make sure you also have those three parameters. In addition, the original method will be tacked onto the end as an extra parameter. In this case, you can add a fourth parameter called 'orig' to capture the original method (or the next module hooking it).
+
+> **Pro tip:** Model extension overrides are applied in the order of priority, so that modules with a higher priority will execute their hooks before modules with a lower priority. 'orig' actually calls the next method in the hooking chain, whether it be the original, or another module's hook of that method.
