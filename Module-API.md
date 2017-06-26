@@ -49,6 +49,7 @@ Every module must have a `module.json` file in its root directory. This instruct
 - `routes`: A list of any routes that need to be processed by Place. *(default: none)* - [API Reference](#route-object-api-reference-list) - [Example](#example-router-module-information)
 - `depends`: A list of identifiers for modules that your module relies on to run properly.
 - `conflicts`: A list of identifiers for modules that your module cannot run alongside.
+- `publicRoot`: The root folder to serve your module's static files from. *(default: `/`)*
 
 ## Your main module file
 
@@ -116,6 +117,8 @@ Easy, right? But we referenced a stylesheet, how can we actually make it availab
 Serving static files with modules is as easy as making a folder and dropping files in it. No really, that's all you have to do.
 
 Make a folder called `public` in your module's root directory. From there, you can add any file and it will be served when requested by the browser. Try and keep a similar directory structure to Place itself (separate folders for each resource type, such as `css`, `js`, and `img`).
+
+> **Pro tip:** Your `module.json` has a setting named `publicRoot`, which can let you start your public directory at a different root (e.g. you can set it to `/important-stuff` and all the resources in your public folder will be accessible with `/important-stuff` before them).
 
 # Registering more routes
 
