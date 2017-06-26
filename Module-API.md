@@ -132,7 +132,7 @@ Like other routes, you simply create an Express router and add your routes to it
 const express = require('express');
 
 function MyRouter(app) {
-    let router = express.Router();
+    var router = express.Router();
 
     router.get('/test', function(req, res) {
         return res.send("Hello, world!");
