@@ -208,7 +208,9 @@ You can add/modify both static and instance methods, as well as your own fields 
 
 Here's an example that shows off all of the possibilities with this API:
 ```js
-function UserOverride(app, manager) {
+function UserOverride(app) {
+    var manager = {fields: [], methods: [], statics: [], hookMethods: [], hookStatics: []};
+
     // Lets start by adding a new field to the user model. We simply just add our own property to the fields property of manager.
     // We'll add a boolean field called 'isAlive' to the user model:
     manager.fields.isAlive = Bool;
