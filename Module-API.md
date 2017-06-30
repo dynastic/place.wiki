@@ -192,7 +192,7 @@ These function exactly like Express middleware, so you must call `next()` in ord
 
 # Adding new data models
 
-Start by creating a `models` folder in the root of your module's directory. To create your own data model, create a model JavaScript file and put it in this folder. It should be like any other Mongoose data model and return one created with `Mongoose.model`. [Here's an example of a model for a chat message (in the Place code itself)](https://github.com/dynasticdevelop/place/blob/master/models/chatMessage.js). Any file in the `models` folder will automatically be initialized, so that you can use it elsewhere in your module's code.
+Start by creating a `models` folder in the root of your module's directory. To create your own data model, create a model JavaScript file and put it in this folder. It should be like any other Mongoose data model and return one created with `DataModelManager.registerModel`. [Here's an example of a model for a chat message (in the Place code itself)](https://github.com/dynasticdevelop/place/blob/master/models/chatMessage.js). Any file in the `models` folder will automatically be initialized, so that you can use it elsewhere in your module's code.
 
 # Adding onto existing data models
 
