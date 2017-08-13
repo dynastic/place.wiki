@@ -173,10 +173,6 @@ Since the normal request `responseFactory` goes to the `../views` folder, a spec
 
 `req.moduleResponseFactory.sendRenderedResponse("index")`
 
-If you need to access the normal Place server's view folders in one of your custom views, you can use the variable `placeViews` to access the path to the normal views directory, and include a file like so:
-
-`include placeViews/header`
-
 # Adding middleware
 
 Middleware allows you to process each request to add data or respond before passing it off to the appropriate routes. With modules, you can easily add your own middleware. If a module implements the method `processRequest`, all requests will be automatically sent through that function before proceeding. In order to allow the `next` function to be used more easily, we made it return an array of middleware functions to send it through. Here's an example that adds a header to each request. Like with resource loading, the request is passed along as a parameter so you can customize the middleware that is used to process that request.
