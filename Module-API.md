@@ -88,7 +88,7 @@ To make it easier to add HTML to integral places, we have added insertion points
 - `place`: In the Place `<div>`.
 - `footer`: Inside the footer, after the copyright information.
 
-Adding your own HTML into these insertion points is really easy. To start, create a folder called `view_extensions` in your module's root. For every insertion point you want to hook, create a file with the name of your insertion point with an HTML extension (e.g., `nav_inside.html`). Add any HTML you want to your template file and Place 2.0 will automatically load it. No need to add any other code.
+Adding your own HTML into these insertion points is really easy. To start, create a folder called `view_extensions` in your module's root. For every insertion point you want to hook, create a file with the name of your insertion point with a Pug extension (e.g., `nav_inside.pug`). Add any HTML as Pug code you want to your template file and Place 2.0 will automatically load it. No need to add any other code.
 
 > **Pro tip:** Template extensions follow the same loading order based on the priority specified in your `module.json` when choosing how to lay out. Modules with higher priorities will get inserted before modules with lower priorities.
 
