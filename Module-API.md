@@ -124,15 +124,16 @@ Make a folder called `public` in your module's root directory. From there, you c
 
 You can easily create more routes in your module. Create a folder named `routes` in your module's root to get started. Then, using the `routes` property of your `module.json`, you can tell Place how to process them.
 
-Like other routes, you simply create an Express router and add your routes to it, then pass a function returning that router as an export. This function will be called when loading the routes, with the main Place app object as a parameter for convenience, but it is also available as a parameter on each request (`req.place`).
+Like other routes, you simply create an Express router and add your routes to it, then pass a function returning that router as an export. This function will be called when loading the routes, with the main Place app object as a parameter for convenience, but it is also available as a parameter on each request (`req.place`). A second parameter on this function, "m" contains a middleware of stuff that Place 2.0 will automatically set up for your convenience, such as the `moduleResponseFactory`.
 
 ## Example Router file
 
 ```js
 const express = require('express');
 
-function MyRouter(app) {
+function MyRouter(app, m) {
     var router = express.Router();
+    router.use(m); // set up special module route additions
 
     router.get('/test', function(req, res) {
         return res.send("Hello, world!");
@@ -165,6 +166,12 @@ Once you've created the code for your route, you need to tell Place how to load 
 
 - `path`: The prefix to all requests to this route. (for example, if this is set to `/test` and you have a route going to `/hello`, you can call `/hello` by going to `/test/hello`) *(required)*
 - `file`: The file containing the code for your custom route (the `/routes` directory is assumed and not needed). *(required)*
+
+## How do I render my own views?
+
+Since the normal request `responseFactory` goes to the `../views` folder, a special `moduleResponseFactory` is available on every request passed to your router. This module response factory has your module's `views` folder as a root. If you have a module file named `test.pug` inside your module's `views` folder, you could load it like so:
+
+`req.moduleResponseFactory.sendRenderedResponse("index")`
 
 # Adding middleware
 
